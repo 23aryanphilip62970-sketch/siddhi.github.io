@@ -538,3 +538,9 @@ a { color: inherit; text-decoration: none; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+/* REMOVE DECORATIVE CIRCLES FROM FINAL SECTION */
+
+.final-section::before,
+.final-section::after {
+  display: none !important;
+}
