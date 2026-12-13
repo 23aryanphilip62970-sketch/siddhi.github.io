@@ -550,3 +550,15 @@ a { color: inherit; text-decoration: none; }
 .final-section::after {
   display: none !important;
 }
+/* REMOVE LARGE DECORATIVE CIRCLES */
+
+.final-section::before,
+.final-section::after,
+.final-content::before,
+.final-content::after {
+    display: none !important;
+    content: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: none !important;
+}
