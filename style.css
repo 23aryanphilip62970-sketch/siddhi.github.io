@@ -544,3 +544,9 @@ a { color: inherit; text-decoration: none; }
 .final-section::after {
   display: none !important;
 }
+/* REMOVE THE TWO DECORATIVE CIRCLES */
+
+.final-section::before,
+.final-section::after {
+  display: none !important;
+}
