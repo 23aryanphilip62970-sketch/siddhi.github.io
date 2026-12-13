@@ -1,879 +1,269 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10271f">
+  <meta name="description" content="A little world made just for Siddhi — a collection of moments, music and words from Aryan.">
+  <title>For Siddhi ♡ — A Little World of Her</title>
 
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>For Siddhi ♡</title>
-
-    <!-- GOOGLE FONTS -->
-
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
-
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- CSS -->
-
-    <link
-        rel="stylesheet"
-        href="./style.css"
-    >
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
 </head>
-
-
 <body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="hearts" aria-hidden="true"></div>
 
+  <div class="topline">
+    <span>AN UNFINISHED LOVE LETTER</span>
+    <span class="topline-center">✦</span>
+    <span>MADE ONLY FOR SIDDHI</span>
+  </div>
 
-<!-- =================================================
-     BACKGROUND
-================================================= -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#home" aria-label="For Siddhi home">
+      <span class="brand-mark">A<span>♡</span></span>
+      <span class="brand-name">A LITTLE WORLD</span>
+    </a>
 
-<div class="hearts"></div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span>
+    </button>
 
+    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#story">Our story</a>
+      <a href="#memories">The moments</a>
+      <a href="#music">The soundtrack</a>
+      <a href="#letter">A letter</a>
+    </nav>
 
-<!-- =================================================
-     NAVIGATION
-================================================= -->
+    <a class="header-note" href="#letter">A NOTE FOR YOU <span>↗</span></a>
+  </header>
 
-<nav class="top-nav">
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image-wrap">
+        <img class="hero-image" src="./photo1.jpeg" alt="A favourite photograph of Siddhi" fetchpriority="high">
+        <div class="hero-image-shade"></div>
+      </div>
+      <div class="hero-frame" aria-hidden="true"></div>
 
-    <div class="nav-logo">
-        A ♡
-    </div>
+      <div class="hero-topline reveal">
+        <span>VOL. 01</span>
+        <span>THE SIDDHI EDITION</span>
+      </div>
 
-    <div class="nav-links">
-
-        <a href="#home">Home</a>
-
-        <a href="#story">Story</a>
-
-        <a href="#smile">Smile</a>
-
-        <a href="#memories">Memories</a>
-
-        <a href="#music">Music</a>
-
-        <a href="#letter">Letter</a>
-
-    </div>
-
-</nav>
-
-
-<!-- =================================================
-     MAIN
-================================================= -->
-
-<main>
-
-
-<!-- =================================================
-     HERO
-================================================= -->
-
-<section
-    class="hero section"
-    id="home"
->
-
-    <div class="hero-overlay"></div>
-
-
-    <div class="hero-photo">
-
-        <img
-            src="./photo1.jpeg"
-            alt="Siddhi"/
-        >
-
-    </div>
-
-
-    <div class="hero-content">
-
-        <p class="eyebrow">
-            A LITTLE STORY
-        </p>
-
-
-        <h1>
-            Siddhi
-        </h1>
-
-
-        <p class="hero-subtitle">
-
-            A little corner of the internet
-            made just for you.
-
-        </p>
-
-
-        <button
-            class="primary-button"
-            onclick="startWebsite()"
-        >
-            Begin our story ♡
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A COLLECTION OF LITTLE THINGS</p>
+        <h1>More than<br><em>a memory.</em></h1>
+        <p class="hero-description">A little corner of the world, thoughtfully made for the girl who makes my world feel a little more beautiful.</p>
+        <button class="text-link hero-cta" type="button" onclick="startWebsite()">
+          <span>STEP INSIDE OUR STORY</span><b>↘</b>
         </button>
+      </div>
 
+      <div class="hero-side-note" aria-hidden="true">SOMEWHERE BETWEEN A MEMORY & A DREAM</div>
+      <div class="hero-bottom reveal">
+        <span>FOR SIDDHI, WITH LOVE</span>
+        <a href="#story" aria-label="Scroll to our story">SCROLL TO EXPLORE <span>↓</span></a>
+        <span>EST. IN MY HEART</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="A little world made just for you">
+      <div class="marquee-track">
+        <span>A LITTLE WORLD MADE JUST FOR YOU</span><i>✳</i>
+        <span>EVERY DETAIL HAS A MEMORY</span><i>✳</i>
+        <span>A LITTLE WORLD MADE JUST FOR YOU</span><i>✳</i>
+        <span>EVERY DETAIL HAS A MEMORY</span><i>✳</i>
+      </div>
     </div>
 
+    <section class="story section-pad" id="story">
+      <div class="section-meta reveal"><span>01 / THE BEGINNING</span><span>THE STORY</span></div>
+      <div class="story-heading reveal">
+        <p class="eyebrow">A THOUGHT THAT TURNED INTO A WEBSITE</p>
+        <h2>Some people make<br>ordinary days feel <em>extraordinary.</em></h2>
+      </div>
 
-    <div class="scroll-indicator">
-
-        <span>SCROLL</span>
-
-        <span>↓</span>
-
-    </div>
-
-</section>
-
-
-<!-- =================================================
-     STORY
-================================================= -->
-
-<section
-    class="story section"
-    id="story"
->
-
-    <div class="section-heading">
-
-        <p class="eyebrow">
-            01 · A LITTLE STORY
-        </p>
-
-
-        <h2>
-
-            Some people
-            make ordinary days
-            feel extraordinary.
-
-        </h2>
-
-    </div>
-
-
-    <div class="story-content">
-
-
-        <div class="story-photo">
-
-            <img
-                src="./photo2.jpeg"
-                alt="Siddhi"/
-            >
-
+      <div class="story-layout">
+        <figure class="story-portrait reveal">
+          <span class="image-index">FIG. 01 — HER</span>
+          <img src="./photo2.jpeg" alt="Siddhi, captured in a favourite moment" loading="lazy">
+          <figcaption>A face I could never get tired of seeing.</figcaption>
+        </figure>
+        <div class="story-copy reveal">
+          <span class="ornament">✳</span>
+          <p class="large-copy">I wanted to make something that was completely yours.</p>
+          <p>Not something expensive. Not something complicated. Just a small place on the internet where every little detail reminds you how special you are to me.</p>
+          <blockquote>“You are special.”</blockquote>
+          <span class="signature-small">— Aryan</span>
         </div>
+      </div>
+    </section>
 
+    <section class="smile-feature">
+      <div class="feature-image reveal">
+        <img src="./photo3.jpeg" alt="Siddhi smiling" loading="lazy">
+        <span class="feature-image-caption">A MOMENT I WISH I COULD FRAME</span>
+      </div>
+      <div class="feature-copy reveal">
+        <p class="eyebrow">02 / HER LITTLE MAGIC</p>
+        <h2>That <em>smile.</em></h2>
+        <p>There is something about the way you smile. Especially when your teeth show and you don't even realise how cute you look.</p>
+        <p>Never hide it. It is one of my favourite things about you.</p>
+        <span class="feature-stamp">KEEP<br>SMILING <b>♡</b></span>
+      </div>
+    </section>
 
-        <div class="story-text">
+    <section class="quote-section section-pad" id="haohao">
+      <div class="quote-top reveal"><span>03 / THE LITTLE THINGS</span><span>HER HAO-HAO</span></div>
+      <div class="quote-inner reveal">
+        <span class="quote-mark">“</span>
+        <p>I could listen to your endless stories, random thoughts and little complaints <em>forever.</em></p>
+        <span class="quote-bottom">AND I MEAN EVERY WORD <b>♡</b></span>
+      </div>
+    </section>
 
-            <p>
-                I wanted to make something
-                that was completely yours.
-            </p>
-
-
-            <p>
-
-                Not something expensive.
-                Not something complicated.
-
-                Just something that says:
-
-            </p>
-
-
-            <blockquote>
-                "You are special."
-            </blockquote>
-
+    <section class="memories section-pad" id="memories">
+      <div class="section-meta reveal"><span>04 / THE COLLECTION</span><span>PERSONAL FAVOURITES</span></div>
+      <div class="memories-heading reveal">
+        <div>
+          <p class="eyebrow">A FEW MOMENTS I KEEP CLOSE</p>
+          <h2>The <em>moments.</em></h2>
         </div>
-
-    </div>
-
-</section>
-
-
-<!-- =================================================
-     SMILE
-================================================= -->
-
-<section
-    class="feature section"
-    id="smile"
->
-
-    <div class="feature-photo">
-
-        <img
-            src="./photo3.jpeg"
-            alt="Siddhi smiling"/
-        >
-
-    </div>
-
-
-    <div class="feature-content">
-
-        <p class="eyebrow">
-            02 · YOUR SMILE
-        </p>
-
-
-        <h2>
-            That smile.
-        </h2>
-
-
-        <p>
-
-            There is something about
-            the way you smile.
-
-            Especially when your teeth
-            show and you don't even
-            realize how cute you look.
-
-        </p>
-
-
-        <p>
-
-            Never hide it.
-
-            It is one of my favourite
-            things about you.
-
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- =================================================
-     HAO HAO
-================================================= -->
-
-<section
-    class="hao hao section"
-    id="haohao"
->
-
-    <div class="section-heading">
-
-        <p class="eyebrow">
-            03 · YOUR HAO-HAO
-        </p>
-
-
-        <h2>
-
-            And then...
-            there's your hao-hao. 😂
-
-        </h2>
-
-    </div>
-
-
-    <div class="quote-card">
-
-        <span class="quote-mark">
-            “
-        </span>
-
-
-        <p>
-
-            I could listen to your
-            endless stories, random
-            thoughts and little
-            complaints forever.
-
-        </p>
-
-
-        <span class="quote-heart">
-            ♡
-        </span>
-
-    </div>
-
-</section>
-
-
-<!-- =================================================
-     MEMORIES
-================================================= -->
-
-<section
-    class="memories section"
-    id="memories"
->
-
-    <div class="section-heading">
-
-        <p class="eyebrow">
-            04 · MEMORIES
-        </p>
-
-
-        <h2>
-            Little moments.
-        </h2>
-
-
-        <p class="body-text">
-
-            Some moments deserve
-            to stay forever.
-
-        </p>
-
-    </div>
-
-
-    <div class="memory-grid">
-
-
-        <!-- PHOTO 1 -->
-
-        <div
-            class="memory-photo large"
-            onclick="openPhoto(this)"
-        >
-
-            <img
-                src="./photo1.jpeg"
-                alt="Siddhi memory 1"/
-            >
-
-            <div class="memory-overlay">
-
-                <span>01</span>
-
-                <p>
-                    Some moments are too beautiful
-                    to become memories.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- PHOTO 2 -->
-
-        <div
-            class="memory-photo"
-            onclick="openPhoto(this)"
-        >
-
-            <img
-                src="./photo2.jpeg"
-                alt="Siddhi memory 2"/
-            >
-
-            <div class="memory-overlay">
-
-                <span>02</span>
-
-                <p>
-                    Your smile makes even ordinary
-                    moments feel special.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- PHOTO 3 -->
-
-        <div
-            class="memory-photo"
-            onclick="openPhoto(this)"
-        >
-
-            <img
-                src="./photo3.jpeg"
-                alt="Siddhi memory 3"/
-            >
-
-            <div class="memory-overlay">
-
-                <span>03</span>
-
-                <p>
-                    Somehow, you make everything
-                    around you feel a little brighter.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- PHOTO 4 -->
-
-        <div
-            class="memory-photo tall"
-            onclick="openPhoto(this)"
-        >
-
-            <img
-                src="./photo4.jpeg"
-                alt="Siddhi memory 4"/
-            >
-
-            <div class="memory-overlay">
-
-                <span>04</span>
-
-                <p>
-                    If I could keep one moment forever,
-                    it might be this one.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- PHOTO 5 -->
-
-        <div
-            class="memory-photo"
-            onclick="openPhoto(this)"
-        >
-
-            <img
-                src="./photo5.jpeg"
-                alt="Siddhi memory 5"/
-            >
-
-            <div class="memory-overlay">
-
-                <span>05</span>
-
-                <p>
-                    Beautiful moments become unforgettable
-                    when they have you in them.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- PHOTO 6 -->
-
-        <div
-            class="memory-photo"
-            onclick="openPhoto(this)"
-        >
-
-            <img
-                src="./photo6.jpeg"
-                alt="Siddhi memory 6"/
-            >
-
-            <div class="memory-overlay">
-
-                <span>06</span>
-
-                <p>
-                    And somehow, every little memory
-                    with you feels worth keeping.
-                </p>
-
-            </div>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-<!-- =================================================
-     MUSIC
-================================================= -->
-
-<section
-    class="song-section section"
-    id="music"
->
-
-    <div class="music-heading">
-
-        <p class="eyebrow">
-            05 · OUR MUSIC
-        </p>
-
-
-        <h2>
-
-            Songs that<br>
-
-            <em>
-                remind me of you.
-            </em>
-
-        </h2>
-
-
-        <p class="body-text">
-            Pick a song and let it play.
-        </p>
-
-    </div>
-
-
-    <div class="vinyl-player">
-
-
-        <!-- PREVIOUS -->
-
-        <button
-            class="vinyl-nav"
-            id="prevSong"
-            aria-label="Previous song"
-        >
-
-            <span>‹</span>
-
-            <small>PREV</small>
-
+        <p>Some moments deserve to stay forever. Tap any photograph to see it a little closer.</p>
+      </div>
+
+      <div class="memory-grid">
+        <button class="memory-card memory-card-tall reveal" type="button" onclick="openPhoto(this)" aria-label="Open memory photograph one">
+          <img src="./photo1.jpeg" alt="Siddhi memory 1" loading="lazy">
+          <span class="memory-number">01 — A FAVOURITE</span>
+          <span class="memory-caption">Some moments are too beautiful to become just memories.</span>
+          <span class="memory-open">↗</span>
         </button>
+        <button class="memory-card reveal" type="button" onclick="openPhoto(this)" aria-label="Open memory photograph two">
+          <img src="./photo2.jpeg" alt="Siddhi memory 2" loading="lazy">
+          <span class="memory-number">02 — HER SMILE</span>
+          <span class="memory-caption">Your smile makes ordinary moments feel special.</span>
+          <span class="memory-open">↗</span>
+        </button>
+        <button class="memory-card reveal" type="button" onclick="openPhoto(this)" aria-label="Open memory photograph three">
+          <img src="./photo3.jpeg" alt="Siddhi memory 3" loading="lazy">
+          <span class="memory-number">03 — PURE JOY</span>
+          <span class="memory-caption">You make everything around you feel brighter.</span>
+          <span class="memory-open">↗</span>
+        </button>
+        <button class="memory-card memory-card-wide reveal" type="button" onclick="openPhoto(this)" aria-label="Open memory photograph four">
+          <img src="./photo4.jpeg" alt="Siddhi memory 4" loading="lazy">
+          <span class="memory-number">04 — ONE TO KEEP</span>
+          <span class="memory-caption">If I could keep one moment forever, it might be this one.</span>
+          <span class="memory-open">↗</span>
+        </button>
+        <button class="memory-card reveal" type="button" onclick="openPhoto(this)" aria-label="Open memory photograph five">
+          <img src="./photo5.jpeg" alt="Siddhi memory 5" loading="lazy">
+          <span class="memory-number">05 — BEAUTIFUL YOU</span>
+          <span class="memory-caption">Beautiful moments become unforgettable with you in them.</span>
+          <span class="memory-open">↗</span>
+        </button>
+        <button class="memory-card reveal" type="button" onclick="openPhoto(this)" aria-label="Open memory photograph six">
+          <img src="./photo6.jpeg" alt="Siddhi memory 6" loading="lazy">
+          <span class="memory-number">06 — ALWAYS</span>
+          <span class="memory-caption">Every little memory with you feels worth keeping.</span>
+          <span class="memory-open">↗</span>
+        </button>
+      </div>
+      <p class="gallery-footnote reveal"><span>✳</span> SIX LITTLE WINDOWS INTO MY FAVOURITE WORLD</p>
+    </section>
 
+    <section class="music-section section-pad" id="music">
+      <div class="music-intro reveal">
+        <p class="eyebrow">05 / THE SOUNDTRACK</p>
+        <h2>Songs that<br><em>remind me of you.</em></h2>
+        <p>Some feelings are easier to play than to put into words. Pick a song and let it take you somewhere.</p>
+      </div>
 
-        <!-- VINYL -->
-
-        <div class="vinyl-stage">
-
-            <div
-                class="vinyl-record"
-                id="vinylRecord"
-            >
-
-                <div class="vinyl-grooves"></div>
-
-
-                <div class="vinyl-label">
-
-                    <span class="label-small">
-                        FOR
-                    </span>
-
-                    <span class="label-name">
-                        A
-                    </span>
-
-                    <span class="label-heart">
-                        ♡
-                    </span>
-
-                    <span class="label-small">
-                        WITH LOVE
-                    </span>
-
-                </div>
-
-
-                <div class="vinyl-hole"></div>
-
+      <div class="music-console reveal">
+        <div class="console-top"><span>THE PRIVATE LISTENING ROOM</span><span>PLAYING FOR SIDDHI ♡</span></div>
+        <div class="vinyl-player">
+          <button class="vinyl-nav" id="prevSong" type="button" aria-label="Previous song"><span>←</span><small>PREV</small></button>
+          <div class="vinyl-stage">
+            <div class="vinyl-record" id="vinylRecord">
+              <div class="vinyl-grooves"></div>
+              <div class="vinyl-label"><span class="label-small">A SIDE</span><span class="label-name">A</span><span class="label-heart">♡</span><span class="label-small">WITH LOVE</span></div>
+              <div class="vinyl-hole"></div>
             </div>
-
-
             <div class="vinyl-shadow"></div>
-
+          </div>
+          <button class="vinyl-nav" id="nextSong" type="button" aria-label="Next song"><span>→</span><small>NEXT</small></button>
         </div>
-
-
-        <!-- NEXT -->
-
-        <button
-            class="vinyl-nav"
-            id="nextSong"
-            aria-label="Next song"
-        >
-
-            <span>›</span>
-
-            <small>NEXT</small>
-
-        </button>
-
-    </div>
-
-
-    <!-- SONG INFORMATION -->
-
-    <div class="vinyl-info">
-
-        <p class="playing-label">
-            ♫ &nbsp; NOW PLAYING
-        </p>
-
-
-        <h3 id="currentSong">
-            Our Song
-        </h3>
-
-
-        <p id="songArtist">
-            A song for you ♡
-        </p>
-
-
-        <p
-            class="song-counter"
-            id="songCounter"
-        >
-            01 / 04
-        </p>
-
-    </div>
-
-
-    <!-- PLAY / PAUSE -->
-
-    <button
-        class="vinyl-play"
-        id="mainPlayButton"
-        aria-label="Play music"
-    >
-
-        <span id="playIcon">
-            ▶
-        </span>
-
-    </button>
-
-
-    <!-- SONG DOTS -->
-
-    <div
-        class="song-dots"
-        id="songDots"
-    ></div>
-
-
-    <!-- AUDIO -->
-
-    <audio
-        id="backgroundMusic"
-        preload="metadata"
-    ></audio>
-
-</section>
-
-
-<!-- =================================================
-     LETTER
-================================================= -->
-
-<section
-    class="letter-section section"
-    id="letter"
->
-
-    <div class="section-heading">
-
-        <p class="eyebrow">
-            06 · ONE LAST THING
-        </p>
-
-
-        <h2>
-            A letter for you.
-        </h2>
-
-    </div>
-
-
-    <div
-        class="envelope"
-        onclick="openLetter()"
-    >
-
-        <div class="envelope-flap"></div>
-
-
-        <div class="envelope-body">
-
-            <span>
-                For Siddhi ♡
-            </span>
-
+        <div class="vinyl-info">
+          <p class="playing-label"><span class="equalizer">▮▮▮</span> NOW PLAYING</p>
+          <h3 id="currentSong">Our Song</h3>
+          <p id="songArtist">A song for you ♡</p>
+          <p class="song-counter" id="songCounter">01 / 04</p>
         </div>
+        <button class="vinyl-play" id="mainPlayButton" type="button" aria-label="Play music"><span id="playIcon">▶</span></button>
+        <div class="song-dots" id="songDots" aria-label="Choose a song"></div>
+        <audio id="backgroundMusic" preload="metadata"></audio>
+        <p class="console-note">A LITTLE MUSIC, A LOT OF FEELING.</p>
+      </div>
+    </section>
 
-    </div>
-
-
-    <div
-        class="letter-content"
-        id="letterContent"
-    >
-
-        <p class="eyebrow">
-            DEAR SIDDHI,
-        </p>
-
-
-        <p>
-
-            You're great.
-
-            You're the best.
-
-            And I hope you never become
-            afraid of your own beauty.
-
-        </p>
-
-
-        <p>
-
-            You don't need to change
-            yourself to be beautiful.
-
-            You already are.
-
-        </p>
-
-
-        <p>
-
-            Keep smiling.
-
-            Keep talking.
-
-            Keep being you.
-
-        </p>
-
-
-        <p class="signature">
-
-            Always,
-
-            <br>
-
-            Aryan ♡
-
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- =================================================
-     FINAL
-================================================= -->
-
-<section
-    class="final section"
-    id="final"
->
-
-    <div class="final-content">
-
-        <p class="eyebrow">
-            JUST ONE MORE THING
-        </p>
-
-
-        <h2>
-
-            You are
-            very special to me.
-
-        </h2>
-
-
-        <button
-            class="primary-button"
-            onclick="createHearts()"
-        >
-            One last surprise ♡
+    <section class="letter-section section-pad" id="letter">
+      <div class="letter-heading reveal">
+        <p class="eyebrow">06 / SOMETHING FROM ME</p>
+        <h2>A letter,<br><em>just for you.</em></h2>
+        <p>There are things I would rather write down and let you keep.</p>
+      </div>
+      <div class="letter-experience reveal">
+        <button class="envelope" type="button" onclick="openLetter()" aria-label="Open the letter for Siddhi">
+          <span class="envelope-back"></span>
+          <span class="envelope-paper">A little note<br>for you <b>♡</b></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-seal">A</span>
         </button>
+        <p class="envelope-hint">TAP TO OPEN THE LETTER</p>
+        <article class="letter-content" id="letterContent" aria-hidden="true">
+          <p class="eyebrow">DEAR SIDDHI,</p>
+          <p>You're great. You're the best. And I hope you never become afraid of your own beauty.</p>
+          <p>You don't need to change yourself to be beautiful. You already are.</p>
+          <p>Keep smiling. Keep talking. Keep being you.</p>
+          <p class="signature">Always,<br><span>Aryan ♡</span></p>
+        </article>
+      </div>
+    </section>
 
+    <section class="final-section section-pad" id="final">
+      <div class="final-ornament" aria-hidden="true">✳</div>
+      <div class="final-content reveal">
+        <p class="eyebrow">JUST ONE MORE THING</p>
+        <h2>In every version<br>of my world, <em>it's you.</em></h2>
+        <p>You are, and always will be, someone very special to me.</p>
+        <button class="gold-button" type="button" onclick="createHearts()">ONE LAST SURPRISE <span>♡</span></button>
+        <div id="surprise" class="surprise" aria-live="polite"></div>
+      </div>
+      <div class="final-bottom"><span>MADE WITH ALL MY HEART</span><span>FOR SIDDHI, ALWAYS ♡</span></div>
+    </section>
+  </main>
 
-        <div
-            id="surprise"
-            class="surprise"
-        ></div>
+  <footer class="site-footer">
+    <a class="footer-brand" href="#home">A<span>♡</span></a>
+    <p>A LITTLE WORLD, MADE FOR ONE VERY SPECIAL GIRL.</p>
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+  </footer>
 
-    </div>
+  <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-label="Memory photograph">
+    <button class="close-photo" type="button" onclick="closePhoto()" aria-label="Close photograph">×</button>
+    <img id="largePhoto" src="" alt="Siddhi memory">
+    <span class="viewer-caption">A LITTLE MOMENT, KEPT FOREVER.</span>
+  </div>
 
-</section>
-
-
-</main>
-
-
-<!-- =================================================
-     PHOTO VIEWER
-================================================= -->
-
-<div
-    class="photo-viewer"
-    id="photoViewer"
->
-
-    <button
-        class="close-photo"
-        onclick="closePhoto()"
-    >
-        ×
-    </button>
-
-
-    <img
-        id="largePhoto"
-        src=""
-        alt="Siddhi memory"
-    >
-
-</div>
-
-
-<!-- =================================================
-     JAVASCRIPT
-================================================= -->
-
-<script src="./script.js"></script>
-
-
+  <script src="./script.js"></script>
 </body>
-
 </html>
