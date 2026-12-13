@@ -473,7 +473,48 @@ a { color: inherit; text-decoration: none; }
   .photo-viewer img { max-width: 94vw; max-height: 76vh; }
   .close-photo { right: 18px; top: 13px; }
 }
+/* FINAL SECTION BACKGROUND VIDEO */
 
+.final-background-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.final-video-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(7, 25, 18, 0.78),
+    rgba(7, 25, 18, 0.48),
+    rgba(7, 25, 18, 0.78)
+  ),
+  linear-gradient(
+    0deg,
+    rgba(7, 25, 18, 0.65),
+    rgba(7, 25, 18, 0.35)
+  );
+}
+
+.final-section::before,
+.final-section::after {
+  z-index: 1;
+}
+
+.final-ornament {
+  z-index: 1;
+}
+
+.final-content,
+.final-bottom {
+  z-index: 2;
+}
 @media (max-width: 420px) {
   .hero h1 { font-size: 76px; }
   .hero-bottom a { font-size: 6px; }
