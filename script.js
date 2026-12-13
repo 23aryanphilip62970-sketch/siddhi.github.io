@@ -1,1160 +1,391 @@
-/* =====================================================
-   SIDDHI ♡
-   CLEAN & COMPLETE SCRIPT.JS
 
-   Music + Vinyl + Photos + Letter + Hearts
-===================================================== */
-
-
-/* =====================================================
-   MUSIC ELEMENTS
-===================================================== */
+/* FOR SIDDHI — site interactions */
 
 const music = document.getElementById("backgroundMusic");
+const currentSong = document.getElementById("currentSong");
+const songArtist = document.getElementById("songArtist");
+const songCounter = document.getElementById("songCounter");
+const playButton = document.getElementById("mainPlayButton");
+const playIcon = document.getElementById("playIcon");
+const vinylRecord = document.getElementById("vinylRecord");
+const prevButton = document.getElementById("prevSong");
+const nextButton = document.getElementById("nextSong");
+const songDots = document.getElementById("songDots");
 
-const currentSong =
-    document.getElementById("currentSong");
-
-const songArtist =
-    document.getElementById("songArtist");
-
-const songCounter =
-    document.getElementById("songCounter");
-
-const playButton =
-    document.getElementById("mainPlayButton");
-
-const playIcon =
-    document.getElementById("playIcon");
-
-const vinylRecord =
-    document.getElementById("vinylRecord");
-
-const prevButton =
-    document.getElementById("prevSong");
-
-const nextButton =
-    document.getElementById("nextSong");
-
-const songDots =
-    document.getElementById("songDots");
-
-
-/* =====================================================
-   SONG LIST
-===================================================== */
-
+// Keep these filenames in the same folder as index.html.
 const songs = [
-
-    {
-        title: "Our Song",
-        artist: "A song for you ♡",
-        file: "./song1.mp3"
-    },
-
-    {
-        title: "Our Memories",
-        artist: "For the beautiful memories ♡",
-        file: "./song2.mp3"
-    },
-
-    {
-        title: "A Song For Siddhi",
-        artist: "Because you're special ♡",
-        file: "./song3.mp3"
-    },
-
-    {
-        title: "Forever",
-        artist: "One more song for you ♡",
-        file: "./song4.mp3"
-    }
-
+  { title: "Our Song", artist: "A song for you ♡", file: "./song1.mp3" },
+  { title: "Our Memories", artist: "For the beautiful memories ♡", file: "./song2.mp3" },
+  { title: "A Song For Siddhi", artist: "Because you're special ♡", file: "./song3.mp3" },
+  { title: "Forever", artist: "One more song for you ♡", file: "./song4.mp3" }
 ];
 
-
 let currentSongIndex = 0;
+let heartTimer = null;
 
-
-/* =====================================================
-   LOAD SONG
-===================================================== */
-
-function loadSong(index) {
-
-    if (!music || songs.length === 0) {
-        return;
-    }
-
-
-    /* Keep index inside song list */
-
-    if (index < 0) {
-
-        index = songs.length - 1;
-
-    }
-
-    if (index >= songs.length) {
-
-        index = 0;
-
-    }
-
-
-    currentSongIndex = index;
-
-
-    const song =
-        songs[currentSongIndex];
-
-
-    /* Change audio */
-
-    music.src = song.file;
-
-
-    /* Update title */
-
-    if (currentSong) {
-
-        currentSong.textContent =
-            song.title;
-
-    }
-
-
-    /* Update artist */
-
-    if (songArtist) {
-
-        songArtist.textContent =
-            song.artist;
-
-    }
-
-
-    /* Update counter */
-
-    if (songCounter) {
-
-        songCounter.textContent =
-            String(currentSongIndex + 1)
-                .padStart(2, "0")
-            +
-            " / "
-            +
-            String(songs.length)
-                .padStart(2, "0");
-
-    }
-
-
-    /* Reload audio */
-
-    music.load();
-
-
-    /* Update dots */
-
-    updateSongDots();
-
+function updatePlayerState(isPlaying) {
+  if (playIcon) playIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+  if (playButton) playButton.setAttribute("aria-label", isPlaying ? "Pause music" : "Play music");
+  if (vinylRecord) vinylRecord.classList.toggle("playing", isPlaying);
 }
-
-
-/* =====================================================
-   PLAY MUSIC
-===================================================== */
-
-function playMusic() {
-
-    if (!music) {
-        return;
-    }
-
-
-    music.play()
-        .then(function () {
-
-            /* Change play icon */
-
-            if (playIcon) {
-
-                playIcon.textContent =
-                    "❚❚";
-
-            }
-
-
-            /* Spin vinyl */
-
-            if (vinylRecord) {
-
-                vinylRecord.classList.add(
-                    "playing"
-                );
-
-            }
-
-        })
-        .catch(function (error) {
-
-            console.log(
-                "Audio could not play:",
-                error
-            );
-
-        });
-
-}
-
-
-/* =====================================================
-   PAUSE MUSIC
-===================================================== */
-
-function pauseMusic() {
-
-    if (!music) {
-        return;
-    }
-
-
-    music.pause();
-
-
-    /* Change icon */
-
-    if (playIcon) {
-
-        playIcon.textContent =
-            "▶";
-
-    }
-
-
-    /* Stop vinyl */
-
-    if (vinylRecord) {
-
-        vinylRecord.classList.remove(
-            "playing"
-        );
-
-    }
-
-}
-
-
-/* =====================================================
-   PLAY / PAUSE
-===================================================== */
-
-function toggleMusic() {
-
-    if (!music) {
-        return;
-    }
-
-
-    if (music.paused) {
-
-        playMusic();
-
-    } else {
-
-        pauseMusic();
-
-    }
-
-}
-
-
-/* =====================================================
-   NEXT SONG
-===================================================== */
-
-function nextSong() {
-
-    if (!songs.length) {
-        return;
-    }
-
-
-    currentSongIndex++;
-
-
-    if (
-        currentSongIndex >=
-        songs.length
-    ) {
-
-        currentSongIndex = 0;
-
-    }
-
-
-    loadSong(
-        currentSongIndex
-    );
-
-
-    playMusic();
-
-}
-
-
-/* =====================================================
-   PREVIOUS SONG
-===================================================== */
-
-function previousSong() {
-
-    if (!songs.length) {
-        return;
-    }
-
-
-    /*
-       If the song has been playing
-       for more than 3 seconds,
-       restart the current song.
-    */
-
-    if (
-        music &&
-        music.currentTime > 3
-    ) {
-
-        music.currentTime = 0;
-
-        return;
-
-    }
-
-
-    currentSongIndex--;
-
-
-    if (
-        currentSongIndex < 0
-    ) {
-
-        currentSongIndex =
-            songs.length - 1;
-
-    }
-
-
-    loadSong(
-        currentSongIndex
-    );
-
-
-    playMusic();
-
-}
-
-
-/* =====================================================
-   PLAY SPECIFIC SONG
-===================================================== */
-
-function playSong(index) {
-
-    if (
-        index < 0 ||
-        index >= songs.length
-    ) {
-
-        return;
-
-    }
-
-
-    loadSong(index);
-
-    playMusic();
-
-}
-
-
-/* =====================================================
-   BUTTON EVENTS
-===================================================== */
-
-
-/* Play button */
-
-if (playButton) {
-
-    playButton.addEventListener(
-        "click",
-        toggleMusic
-    );
-
-}
-
-
-/* Previous */
-
-if (prevButton) {
-
-    prevButton.addEventListener(
-        "click",
-        previousSong
-    );
-
-}
-
-
-/* Next */
-
-if (nextButton) {
-
-    nextButton.addEventListener(
-        "click",
-        nextSong
-    );
-
-}
-
-
-/* =====================================================
-   WHEN SONG ENDS
-===================================================== */
-
-if (music) {
-
-    music.addEventListener(
-        "ended",
-        function () {
-
-            nextSong();
-
-        }
-    );
-
-}
-
-
-/* =====================================================
-   SONG DOTS
-===================================================== */
-
-function createSongDots() {
-
-    if (!songDots) {
-        return;
-    }
-
-
-    songDots.innerHTML = "";
-
-
-    songs.forEach(
-        function (song, index) {
-
-            const dot =
-                document.createElement(
-                    "button"
-                );
-
-
-            dot.className =
-                "song-dot";
-
-
-            dot.setAttribute(
-                "type",
-                "button"
-            );
-
-
-            dot.setAttribute(
-                "aria-label",
-                "Play " + song.title
-            );
-
-
-            dot.addEventListener(
-                "click",
-                function () {
-
-                    playSong(index);
-
-                }
-            );
-
-
-            songDots.appendChild(
-                dot
-            );
-
-        }
-    );
-
-
-    updateSongDots();
-
-}
-
-
-/* =====================================================
-   UPDATE ACTIVE SONG DOT
-===================================================== */
 
 function updateSongDots() {
+  if (!songDots) return;
 
-    if (!songDots) {
-        return;
-    }
-
-
-    const dots =
-        songDots.querySelectorAll(
-            ".song-dot"
-        );
-
-
-    dots.forEach(
-        function (dot, index) {
-
-            dot.classList.toggle(
-                "active",
-                index ===
-                currentSongIndex
-            );
-
-        }
-    );
-
+  songDots.querySelectorAll(".song-dot").forEach((dot, index) => {
+    dot.classList.toggle("active", index === currentSongIndex);
+    dot.setAttribute("aria-pressed", String(index === currentSongIndex));
+  });
 }
 
+function loadSong(index) {
+  if (!music || !songs.length) return;
 
-/* =====================================================
-   START WEBSITE
-===================================================== */
+  currentSongIndex = (index + songs.length) % songs.length;
+  const song = songs[currentSongIndex];
+
+  music.src = song.file;
+
+  if (currentSong) currentSong.textContent = song.title;
+  if (songArtist) songArtist.textContent = song.artist;
+
+  if (songCounter) {
+    songCounter.textContent =
+      `${String(currentSongIndex + 1).padStart(2, "0")} / ${String(songs.length).padStart(2, "0")}`;
+  }
+
+  updateSongDots();
+}
+
+function playMusic() {
+  if (!music) return;
+
+  music.play()
+    .then(() => updatePlayerState(true))
+    .catch((error) => {
+      updatePlayerState(false);
+      console.warn(
+        "Music could not be played. Check that the song files are beside index.html.",
+        error
+      );
+    });
+}
+
+function pauseMusic() {
+  if (!music) return;
+
+  music.pause();
+  updatePlayerState(false);
+}
+
+function toggleMusic() {
+  if (!music) return;
+
+  if (music.paused) {
+    playMusic();
+  } else {
+    pauseMusic();
+  }
+}
+
+function nextSong() {
+  if (!songs.length) return;
+
+  const shouldResume = music && !music.paused;
+
+  loadSong(currentSongIndex + 1);
+
+  if (shouldResume) playMusic();
+}
+
+function previousSong() {
+  if (!songs.length || !music) return;
+
+  if (music.currentTime > 3) {
+    music.currentTime = 0;
+    return;
+  }
+
+  const shouldResume = !music.paused;
+
+  loadSong(currentSongIndex - 1);
+
+  if (shouldResume) playMusic();
+}
+
+function playSong(index) {
+  if (index < 0 || index >= songs.length) return;
+
+  loadSong(index);
+  playMusic();
+}
+
+function createSongDots() {
+  if (!songDots) return;
+
+  songDots.innerHTML = "";
+
+  songs.forEach((song, index) => {
+    const dot = document.createElement("button");
+
+    dot.type = "button";
+    dot.className = "song-dot";
+    dot.setAttribute("aria-label", `Play ${song.title}`);
+
+    dot.addEventListener("click", () => playSong(index));
+
+    songDots.appendChild(dot);
+  });
+
+  updateSongDots();
+}
 
 function startWebsite() {
+  document.getElementById("story")?.scrollIntoView({
+    behavior: "smooth"
+  });
 
-    const story =
-        document.getElementById(
-            "story"
-        );
-
-
-    /* Scroll to story */
-
-    if (story) {
-
-        story.scrollIntoView({
-            behavior: "smooth"
-        });
-
-    }
-
-
-    /* Start music */
-
-    if (
-        music &&
-        music.paused
-    ) {
-
-        playMusic();
-
-    }
-
+  if (music && music.paused) {
+    playMusic();
+  }
 }
-
-
-/* =====================================================
-   FLOATING HEARTS
-===================================================== */
 
 function createFloatingHearts() {
+  const container = document.querySelector(".hearts");
 
-    const container =
-        document.querySelector(
-            ".hearts"
-        );
+  if (!container || heartTimer) return;
 
+  heartTimer = window.setInterval(() => {
+    const heart = document.createElement("span");
 
-    if (!container) {
-        return;
-    }
+    heart.className = "heart";
+    heart.textContent = Math.random() > 0.4 ? "♡" : "✦";
+    heart.style.left = `${Math.random() * 100}%`;
+    heart.style.fontSize = `${11 + Math.random() * 14}px`;
 
+    const duration = 9 + Math.random() * 7;
 
-    setInterval(
-        function () {
+    heart.style.animationDuration = `${duration}s`;
 
-            const heart =
-                document.createElement(
-                    "div"
-                );
+    container.appendChild(heart);
 
-
-            heart.className =
-                "heart";
-
-
-            const symbols = [
-                "♡",
-                "♥",
-                "♡",
-                "✦"
-            ];
-
-
-            heart.textContent =
-                symbols[
-                    Math.floor(
-                        Math.random() *
-                        symbols.length
-                    )
-                ];
-
-
-            heart.style.left =
-                Math.random() *
-                100 +
-                "%";
-
-
-            heart.style.fontSize =
-                14 +
-                Math.random() *
-                22 +
-                "px";
-
-
-            heart.style.animationDuration =
-                8 +
-                Math.random() *
-                7 +
-                "s";
-
-
-            container.appendChild(
-                heart
-            );
-
-
-            setTimeout(
-                function () {
-
-                    heart.remove();
-
-                },
-                17000
-            );
-
-
-        },
-        1400
-    );
-
+    window.setTimeout(() => heart.remove(), duration * 1000 + 500);
+  }, 1900);
 }
-
-
-/* =====================================================
-   HEARTS WHEN CLICKING
-===================================================== */
-
-document.addEventListener(
-    "click",
-    function (event) {
-
-        /*
-           Don't create click hearts
-           inside photo viewer.
-        */
-
-        if (
-            event.target.closest(
-                ".photo-viewer"
-            )
-        ) {
-
-            return;
-
-        }
-
-
-        const container =
-            document.querySelector(
-                ".hearts"
-            );
-
-
-        if (!container) {
-            return;
-        }
-
-
-        const symbols = [
-            "♥",
-            "♡",
-            "❤",
-            "✦"
-        ];
-
-
-        for (
-            let i = 0;
-            i < 4;
-            i++
-        ) {
-
-            const heart =
-                document.createElement(
-                    "div"
-                );
-
-
-            heart.className =
-                "tap-heart";
-
-
-            heart.textContent =
-                symbols[
-                    Math.floor(
-                        Math.random() *
-                        symbols.length
-                    )
-                ];
-
-
-            heart.style.left =
-                event.clientX +
-                "px";
-
-
-            heart.style.top =
-                event.clientY +
-                "px";
-
-
-            heart.style.setProperty(
-                "--x",
-                (
-                    Math.random() *
-                    120 -
-                    60
-                ) +
-                "px"
-            );
-
-
-            heart.style.setProperty(
-                "--y",
-                (
-                    Math.random() *
-                    -120 -
-                    40
-                ) +
-                "px"
-            );
-
-
-            heart.style.fontSize =
-                14 +
-                Math.random() *
-                16 +
-                "px";
-
-
-            container.appendChild(
-                heart
-            );
-
-
-            setTimeout(
-                function () {
-
-                    heart.remove();
-
-                },
-                1200
-            );
-
-        }
-
-    }
-);
-
-
-/* =====================================================
-   FINAL SURPRISE
-===================================================== */
 
 function createHearts() {
+  const surprise = document.getElementById("surprise");
 
-    const surprise =
-        document.getElementById(
-            "surprise"
-        );
+  if (surprise) {
+    surprise.innerHTML =
+      '<div class="surprise-message">A little reminder: you are loved. ♡</div>';
+  }
 
+  const container = document.querySelector(".hearts");
 
-    if (surprise) {
+  if (!container) return;
 
-        surprise.innerHTML = `
+  for (let i = 0; i < 28; i += 1) {
+    window.setTimeout(() => {
+      const heart = document.createElement("span");
 
-            <div class="surprise-message">
+      heart.className = "heart burst-heart";
+      heart.textContent = Math.random() > 0.3 ? "♡" : "✦";
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${16 + Math.random() * 16}px`;
+      heart.style.animationDuration = `${3 + Math.random() * 2}s`;
 
-                <span>♡</span>
+      container.appendChild(heart);
 
-                <p>
-                    You are, and always will be,
-                    someone very special to me. ❤️
-                </p>
-
-            </div>
-
-        `;
-
-    }
-
-
-    const container =
-        document.querySelector(
-            ".hearts"
-        );
-
-
-    if (!container) {
-        return;
-    }
-
-
-    for (
-        let i = 0;
-        i < 25;
-        i++
-    ) {
-
-        setTimeout(
-            function () {
-
-                const heart =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                heart.className =
-                    "tap-heart";
-
-
-                heart.textContent =
-                    "♥";
-
-
-                heart.style.left =
-                    Math.random() *
-                    100 +
-                    "%";
-
-
-                heart.style.top =
-                    "80%";
-
-
-                heart.style.setProperty(
-                    "--x",
-                    (
-                        Math.random() *
-                        200 -
-                        100
-                    ) +
-                    "px"
-                );
-
-
-                heart.style.setProperty(
-                    "--y",
-                    (
-                        Math.random() *
-                        -300 -
-                        100
-                    ) +
-                    "px"
-                );
-
-
-                container.appendChild(
-                    heart
-                );
-
-
-                setTimeout(
-                    function () {
-
-                        heart.remove();
-
-                    },
-                    1500
-                );
-
-
-            },
-            i * 80
-        );
-
-    }
-
+      window.setTimeout(() => heart.remove(), 6000);
+    }, i * 65);
+  }
 }
-
-
-/* =====================================================
-   LETTER
-===================================================== */
 
 function openLetter() {
+  const envelope = document.querySelector(".envelope");
+  const letter = document.getElementById("letterContent");
 
-    const envelope =
-        document.querySelector(
-            ".envelope"
-        );
+  if (!envelope || !letter) return;
 
+  const isOpen = envelope.classList.toggle("open");
 
-    const letter =
-        document.getElementById(
-            "letterContent"
-        );
+  letter.classList.toggle("open", isOpen);
+  letter.setAttribute("aria-hidden", String(!isOpen));
 
+  const hint = document.querySelector(".envelope-hint");
 
-    if (
-        !envelope ||
-        !letter
-    ) {
-
-        return;
-
-    }
-
-
-    envelope.classList.toggle(
-        "open"
-    );
-
-
-    letter.classList.toggle(
-        "open"
-    );
-
+  if (hint) {
+    hint.textContent = isOpen
+      ? "TAP THE ENVELOPE TO CLOSE"
+      : "TAP TO OPEN THE LETTER";
+  }
 }
-
-
-/* =====================================================
-   PHOTO VIEWER
-===================================================== */
 
 function openPhoto(element) {
+  const viewer = document.getElementById("photoViewer");
+  const largePhoto = document.getElementById("largePhoto");
+  const image = element?.querySelector("img");
 
-    const viewer =
-        document.getElementById(
-            "photoViewer"
-        );
+  if (!viewer || !largePhoto || !image) return;
 
+  largePhoto.src = image.currentSrc || image.src;
+  largePhoto.alt = image.alt;
 
-    const largePhoto =
-        document.getElementById(
-            "largePhoto"
-        );
+  viewer.classList.add("active");
+  document.body.classList.add("no-scroll");
 
-
-    if (
-        !viewer ||
-        !largePhoto
-    ) {
-
-        return;
-
-    }
-
-
-    const image =
-        element.querySelector(
-            "img"
-        );
-
-
-    if (!image) {
-        return;
-    }
-
-
-    largePhoto.src =
-        image.src;
-
-
-    largePhoto.alt =
-        image.alt;
-
-
-    viewer.classList.add(
-        "active"
-    );
-
-
-    document.body.style.overflow =
-        "hidden";
-
+  document.querySelector(".close-photo")?.focus();
 }
-
-
-/* =====================================================
-   CLOSE PHOTO
-===================================================== */
 
 function closePhoto() {
+  const viewer = document.getElementById("photoViewer");
 
-    const viewer =
-        document.getElementById(
-            "photoViewer"
-        );
+  if (!viewer) return;
 
-
-    if (!viewer) {
-        return;
-    }
-
-
-    viewer.classList.remove(
-        "active"
-    );
-
-
-    document.body.style.overflow =
-        "";
-
+  viewer.classList.remove("active");
+  document.body.classList.remove("no-scroll");
 }
 
+function closeMenu() {
+  const menu = document.getElementById("siteNav");
+  const toggle = document.getElementById("menuToggle");
 
-/* =====================================================
-   ESCAPE KEY
-===================================================== */
+  menu?.classList.remove("open");
+  toggle?.classList.remove("active");
 
-document.addEventListener(
-    "keydown",
-    function (event) {
-
-        if (
-            event.key ===
-            "Escape"
-        ) {
-
-            closePhoto();
-
-        }
-
-    }
-);
-
-
-/* =====================================================
-   PHOTO VIEWER BACKGROUND CLICK
-===================================================== */
-
-const photoViewer =
-    document.getElementById(
-        "photoViewer"
-    );
-
-
-if (photoViewer) {
-
-    photoViewer.addEventListener(
-        "click",
-        function (event) {
-
-            if (
-                event.target ===
-                photoViewer
-            ) {
-
-                closePhoto();
-
-            }
-
-        }
-    );
-
+  toggle?.setAttribute("aria-expanded", "false");
+  toggle?.setAttribute("aria-label", "Open navigation");
 }
 
+function initialiseReveal() {
+  const items = document.querySelectorAll(".reveal");
 
-/* =====================================================
-   NAVIGATION EFFECT
-===================================================== */
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((item) => item.classList.add("visible"));
+    return;
+  }
 
-window.addEventListener(
-    "scroll",
-    function () {
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        currentObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -35px 0px"
+  });
 
-        const nav =
-            document.querySelector(
-                ".top-nav"
-            );
+  items.forEach((item) => observer.observe(item));
+}
 
+// Small hearts appear wherever the page is tapped.
+document.addEventListener("click", (event) => {
+  if (
+    event.target.closest(".photo-viewer") ||
+    event.target.closest(".menu-toggle")
+  ) return;
 
-        if (!nav) {
-            return;
-        }
+  const container = document.querySelector(".hearts");
 
+  if (!container) return;
 
-        if (
-            window.scrollY > 80
-        ) {
+  for (let i = 0; i < 3; i += 1) {
+    const heart = document.createElement("span");
 
-            nav.style.background =
-                "rgba(20,38,61,.94)";
+    heart.className = "tap-heart";
+    heart.textContent = Math.random() > 0.35 ? "♡" : "✦";
 
-            nav.style.backdropFilter =
-                "blur(15px)";
+    heart.style.left = `${event.clientX}px`;
+    heart.style.top = `${event.clientY}px`;
 
-        } else {
+    heart.style.setProperty(
+      "--drift-x",
+      `${Math.random() * 90 - 45}px`
+    );
 
-            nav.style.background =
-                "linear-gradient(rgba(10,20,34,.45), transparent)";
+    heart.style.setProperty(
+      "--drift-y",
+      `${Math.random() * -95 - 30}px`
+    );
 
-            nav.style.backdropFilter =
-                "none";
+    container.appendChild(heart);
 
-        }
+    window.setTimeout(() => heart.remove(), 1200);
+  }
+});
 
+// Website initialisation
+document.addEventListener("DOMContentLoaded", () => {
+
+  loadSong(0);
+  createSongDots();
+  createFloatingHearts();
+  initialiseReveal();
+
+  playButton?.addEventListener("click", toggleMusic);
+  prevButton?.addEventListener("click", previousSong);
+  nextButton?.addEventListener("click", nextSong);
+
+  music?.addEventListener("ended", () => {
+    loadSong(currentSongIndex + 1);
+    playMusic();
+  });
+
+  music?.addEventListener("pause", () => updatePlayerState(false));
+  music?.addEventListener("play", () => updatePlayerState(true));
+
+  // Mobile navigation
+  const menuToggle = document.getElementById("menuToggle");
+  const siteNav = document.getElementById("siteNav");
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = siteNav?.classList.toggle("open") || false;
+
+    menuToggle.classList.toggle("active", isOpen);
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+  });
+
+  siteNav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  // Photo viewer
+  const viewer = document.getElementById("photoViewer");
+
+  viewer?.addEventListener("click", (event) => {
+    if (event.target === viewer) closePhoto();
+  });
+
+  // Header scroll effect
+  window.addEventListener("scroll", () => {
+    document.getElementById("siteHeader")
+      ?.classList.toggle("scrolled", window.scrollY > 70);
+  }, {
+    passive: true
+  });
+
+  // Escape key closes photo viewer and mobile menu
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closePhoto();
+      closeMenu();
     }
-);
+  });
 
+});
 
-/* =====================================================
-   INITIALIZE
-===================================================== */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    function () {
-
-        /*
-           Load first song
-        */
-
-        loadSong(0);
-
-
-        /*
-           Create song dots
-        */
-
-        createSongDots();
-
-
-        /*
-           Start floating hearts
-        */
-
-        createFloatingHearts();
-
-    }
-);
+// Allow HTML buttons to call these functions.
+window.startWebsite = startWebsite;
+window.createHearts = createHearts;
+window.openLetter = openLetter;
+window.openPhoto = openPhoto;
+window.closePhoto = closePhoto;
